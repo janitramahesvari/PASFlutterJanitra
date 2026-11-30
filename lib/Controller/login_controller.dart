@@ -38,7 +38,7 @@ class LoginController extends GetxController{
           loginModel.value = loginModelFromJson(response.body);
           
       if(loginModel.value?.status == true){
-        Get.offAllNamed(Routes.main_menu);
+        Get.offAllNamed(Routes.mainMenu);
             Get.snackbar("berhasil", loginModel.value!.message.toString());
             // pindah ke main menu
             // get.off karena login nya di close

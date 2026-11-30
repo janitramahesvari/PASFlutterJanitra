@@ -1,12 +1,13 @@
-// import 'package:firstproject/controller/home_controller.dart';
 
 import 'package:flutter/material.dart';
 import 'package:janitrapas_14/routes.dart';
 import 'package:get/get.dart';
+import 'package:janitrapas_14/Controller/home_controller.dart';
 
 class HomePage extends StatelessWidget {
   HomePage({super.key});
 
+  final controller = Get.put(HomeController());
 
   @override
   Widget build(BuildContext context) {
@@ -21,47 +22,43 @@ class HomePage extends StatelessWidget {
             const Padding(
               padding: EdgeInsets.only(bottom: 12.0),
               child: Text(
-                'Rekomendasi produk',
+                'Menu Makanan',
                 style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
               ),
             ),
 
-            Container(
-              height: 250,
-
+            Expanded(
               child: Obx(
                 () => ListView.builder(
-                  scrollDirection: Axis.horizontal, // Scroll menyamping
                   itemCount: controller.listMakanan.length,
                   itemBuilder: (context, index) {
                     final makanan = controller.listMakanan[index];
 
                     return Container(
-                      width: 140, //ukur lebar 1 kartu
-                      margin: const EdgeInsets.only(right: 12),
+                      margin: const EdgeInsets.only(bottom: 12),
+
                       child: Card(
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(12),
                         ),
                         child: InkWell(
                           onTap: () {
-                            // Get.toNamed(
-                            //   Routes.detail_makanan,
-                            //   arguments: makanan,
-                            // );
+                            Get.toNamed(
+                              Routes.transaksi,
+                              arguments: makanan,
+                            );
                           },
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
+                          child: Row(
                             children: [
-                              //image
+                              // image
                               ClipRRect(
-                                borderRadius: const BorderRadius.vertical(
-                                  top: Radius.circular(12),
+                                borderRadius: const BorderRadius.horizontal(
+                                  left: Radius.circular(12),
                                 ),
                                 child: Image.network(
-                                  makanan.image,
-                                  height: 120,
-                                  width: double.infinity,
+                                  makanan.gambarMakanan,
+                                  height: 110,
+                                  width: 110,
                                   fit: BoxFit.cover,
                                 ),
                               ),
@@ -72,7 +69,7 @@ class HomePage extends StatelessWidget {
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Text(
-                                      makanan.title,
+                                      makanan.namaMakanan,
                                       style: const TextStyle(
                                         fontSize: 14,
                                         fontWeight: FontWeight.bold,
@@ -80,7 +77,7 @@ class HomePage extends StatelessWidget {
                                     ),
                                     const SizedBox(height: 4),
                                     Text(
-                                      " ${makanan.cuisine}",
+                                      "Rp${makanan.hargaMakanan}",
                                       style: const TextStyle(
                                         fontSize: 13,
                                         color: Colors.orange,
